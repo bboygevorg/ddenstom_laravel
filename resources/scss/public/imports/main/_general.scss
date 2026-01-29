@@ -1,0 +1,858 @@
+html {
+    height: 100%;
+    font-size: 10px;
+    line-height: 1.15em;
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    -ms-overflow-style: scrollbar;
+    -webkit-overflow-scrolling: touch;
+    -webkit-tap-highlight-color: transparent;
+}
+ 
+body {
+    margin: 0;
+    padding: 0;
+    border: none;
+    color: $textColor;
+    width: 100%;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    min-height: 100%;
+    font-family: $regular;
+    position: relative;
+    @include mediaFrom($size960) {
+        font-size: 160%;
+    }
+    @include mediaTo($size960) {
+        font-size: 140%;
+    }
+    &.popup_opened {
+        overflow: hidden;
+    }
+    &.loaded {
+        .page_loader {
+            opacity: 0;
+            pointer-events: none;
+        }
+    } 
+    &:not(.loaded) {
+        overflow: hidden;
+    }
+}
+
+.page_loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba($white, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    z-index: 1000;
+    @include animStyle(opacity 0.5s);
+    img {
+        display: block;
+        width: 129px;
+        height: auto;
+    }
+}
+
+*,
+*:before,
+*:after {
+    box-sizing: border-box; 
+}
+* {
+    line-height: 1.15em;
+}
+input, 
+select, 
+textarea, 
+button, 
+a, 
+.slick-slide {
+   outline: none !important;
+}
+
+a,
+a:focus,
+a:hover,
+button:hover {
+    text-decoration: none;
+}
+
+a {
+    color: $siteColor;
+    &:not([href]) {
+        pointer-events: none;
+        color: inherit;
+    }
+}
+
+button {
+    cursor: pointer;
+    display: block;
+}
+
+img	{
+    max-height: none;
+    border: none;
+}
+
+input {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+input,
+textarea,
+button {
+    font-family: inherit;
+    font-size: 100%;
+    line-height: 1.15em;
+}
+
+input,textarea {
+    border-radius: 0;
+}
+.page_row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: $rowMargin;
+    margin-right: $rowMargin;
+    .cb {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+.page_container {
+    width: 100%;
+    max-width: $containerWidth + 2*$containerPadding;
+    margin: 0 auto;
+    @include containerPadding;
+}
+
+.individual_hint,
+.drop_list,
+.drop_block {
+    display: none;
+}
+.error_hint {
+    display: block;
+    max-height: 0;
+    @extend %all300;
+    overflow: hidden;
+    color: $error;
+    width: 100%;
+    @include fontSize(20);
+    &:before {
+        display: block;
+        content:"";
+        height: 4px;
+    }
+    @include mediaRange($size960, $size1280) {
+        @include fontSize(16);
+    }
+    @include mediaFrom($size960) {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        padding-left: inherit;
+        padding-right: inherit;
+    }
+    @include mediaTo($size960) {
+        @include mfontSize(14);
+    }
+}
+
+.error {
+    .error_hint,
+    ~ .error_hint {
+        max-height: 60px;
+   }
+}
+
+.field_block {
+    position: relative;
+    padding-top: 24px;
+    margin-bottom: 60px;
+    .field_name {
+        position: absolute;
+        left: 0;
+        top: 44px;
+        max-width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: $description;
+        pointer-events: none;
+        @include fontSize(24);
+        font-weight: 700;
+        @extend %noBlink;
+        @include animStyle(all 0.5s);
+    }
+    input,
+    textarea {
+        width: 100%;
+        background: transparent;
+        border: none;
+        border-bottom: 2px solid $description;
+        @include fontSize(24);
+        color: $siteColor;
+        font-family: $bold;
+        padding: 20px 0;
+        @include inneerph {
+            color: transparent;
+            @include animStyle(color 0.3s);
+        }
+        &:focus,
+        &.filled {
+            border-bottom-color: $siteColor;
+            @include inneerph {
+                color: $description;
+            }
+            ~ .field_name {
+                top: 0;
+                color: $siteColor;
+                font-weight: 400;
+                @include fontSize(20);
+            }
+        }
+   }
+    textarea {
+        resize: none;
+        display: block;
+        height: 184px;
+   }
+   @include mediaRange($size960, $size1280) {
+        margin-bottom: 40px;
+        padding-top: 20px;
+        .field_name {
+            @include fontSize(20);
+            top: 40px;
+        }
+        input,
+        textarea {
+            @include fontSize(20);
+        }
+        textarea {
+            height: 145px;
+        }
+   }
+   @include mediaTo($size960) {
+        margin-bottom: 20px;
+        padding-top: 15px;
+        .field_name {
+            @include mfontSize(16);
+            top: 35px;
+        }
+        input,
+        textarea {
+            @include mfontSize(16);
+            &.filled,
+            &:focus {
+                ~ .field_name {
+                    @include mfontSize(16);
+                }
+            }
+        }
+        textarea {
+            height: 97px;
+        }
+   }
+}
+
+[data-validation] ~ *:last-child:after {
+    content: " *";
+}
+
+input[type=checkbox] {
+    @extend %maskedInput;
+    &:checked ~ .check_btn:before {
+        color: $siteColor;
+    }
+}
+
+.check_btn {
+    @extend %textUnSelect;
+    display: block;
+    cursor: pointer;
+    @extend %standardHover;
+    @include fontSize(24);
+    @extend .icon_check;
+    @media (hover: hover) {
+        &:hover:before {
+            box-shadow: $hoverShadow;
+        }
+    }
+    &:before {
+        @extend %iconElement;
+        width: 48px;
+        height: 48px;
+        float: left;
+        background: $white;
+        border-radius: 50%;
+        margin-right: 20px;
+        box-shadow: $mainShadow;
+        font-size: 4.8rem;
+        color: transparent;
+        @extend %all300;
+    }
+    a {
+        text-decoration: underline;
+        @extend %standardHover;
+    }
+    @include mediaRange($size960, $size1280) {
+        @include fontSize(20);
+    }
+    @include mediaTo($size960) {
+        @include mfontSize(14);
+    }
+}
+
+.cb {
+    display: block;
+    clear: both;
+}
+
+.section_title {
+    font-family: $bold;
+    color: $siteColor;
+    margin: 0;
+    @include mediaFrom($size1280) {
+        @include fontSize(48);
+        + .description_block {
+            @include fontSize(20);
+            margin-top: 20px;
+            max-width: 960px;
+        }
+    }
+    @include mediaRange($size960, $size1280) {
+        @include fontSize(36);
+        + .description_block {
+            @include fontSize(16);
+            margin-top: 16px;
+            max-width: 720px;
+        }
+    }
+    @include mediaTo($size960) {
+        @include mfontSize(24);
+        + .description_block {
+            @include mfontSize(14);
+            margin-top: 8px;
+        }
+    }
+}
+.section_subtitle {
+    font-family: $bold;
+    + .description_block {
+        color: $description;
+    }
+    &:first-child {
+        margin-top: 0;
+    }
+    @include mediaFrom($size1280) {
+        @include fontSize(36);
+        margin-top: 20px;
+        + .description_block {
+            @include fontSize(20);
+            margin-top: 20px;
+        }
+    }
+    @include mediaRange($size960, $size1280) {
+        @include fontSize(30);
+        margin-top: 16px;
+        + .description_block {
+            @include fontSize(16);
+            margin-top: 16px;
+        }
+    }
+    @include mediaTo($size960) {
+        @include mfontSize(24);
+        margin-top: 8px;
+        + .description_block {
+            @include mfontSize(14);
+            margin-top: 8px;
+        }
+    }
+}
+
+.breadcrumbs {
+    padding: 40px 0;
+    ul {
+        @extend %standardList;
+        display: flex;
+    }
+    li {
+        display: flex;
+        align-items: center;
+        white-space: nowrap;
+        &:not(:first-child) {
+            &:before {
+                display: block;
+                content: "";
+                min-width: 2px;
+                height: 21px;
+                background: $description;
+                border-radius: 4px;
+                margin: 0 8px;
+            }
+        }
+        a,
+        div {
+            @include fontSize(14);
+            color: $description;
+            display: block;
+        }
+        a {
+            text-decoration: underline;
+            @extend %standardHover;
+        }
+        div {
+            max-width: 360px;
+            @include overHidden;
+            white-space: nowrap;
+        }
+    }
+    @include mediaTo($size960) {
+        padding: 30px 0;
+    }
+    @include mediaTo($size768) {
+        display: none;
+    }
+    @include mediaFrom($size768) {
+        + * {
+            padding-top: 0;
+        }
+    }
+}
+
+.primary_btn {
+    @extend %primaryBtn;
+}
+
+.secondary_btn {
+    @extend %secondaryBtn;
+}
+
+.standard_text {
+    color: $description;
+    &:first-child {
+        margin-top: 0;
+    }
+    ul {
+        margin: 0;
+    }
+	@include mediaFrom($size1280) {
+        @include fontSize(20);
+        margin-top: 20px;
+        + .standard_text {
+            margin-top: 40px;
+        }
+        ul {
+            padding-left: 20px;
+        }
+    }
+    @include mediaRange($size960, $size1280) {
+        margin-top: 16px;
+        + .standard_text {
+            margin-top: 32px;
+        }
+        ul {
+            padding-left: 16px;
+        }
+    }
+    @include mediaTo($size960) {
+        margin-top: 8px;
+        + .standard_text {
+            margin-top: 16px;
+        }
+        ul {
+            padding-left: 14px;
+        }
+    }
+}
+
+.small_subtitle {
+    margin: 0;
+    font-family: $bold;
+    color: inherit;
+    @include mediaFrom($size1280) {
+        @include fontSize(24);
+    }
+    @include mediaRange($size960, $size1280) {
+        @include fontSize(20);
+    }
+    @include mediaTo($size960) {
+        @include mfontSize(16);
+    }
+}
+
+.hidden_label {
+    display: none;
+}
+
+@keyframes loadAnimation {
+    9% {
+        box-shadow: none;
+    }
+    10% {
+        box-shadow: -8px 0 0;
+    }
+    35% {
+        box-shadow: -8px 0 0;
+    }
+    35.1% {
+        box-shadow: -8px 0 0, 8px 0 0;
+    }
+    60% {
+        box-shadow: -8px 0 0, 8px 0 0;
+    }
+    60.1% {
+        box-shadow: -8px 0 0, 8px 0 0, 24px 0 0;
+    }
+    85% {
+        box-shadow: -8px 0 0, 8px 0 0, 24px 0 0;
+    }
+    85.1% {
+        box-shadow: none
+    }
+    100% {
+        box-shadow: none
+    }
+}
+
+.page_bg {
+    @extend %coverLayer;
+    pointer-events: none;
+    overflow: hidden;
+    span {
+        position: absolute;
+        display: block;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        &:before {
+            display: block;
+            content: "";
+        }
+    }
+    .top_right {
+        right: 0;
+        top: 0;
+        width: 60%;
+
+        &:before {
+            padding-bottom: 88%;
+        }
+    }
+
+    .top_left {
+        left: 0;
+        top: 0;
+        width: 38.65%;
+        &:before {
+            padding-bottom: 254%;
+        }
+    }
+    .middle_right {
+        right: 0;
+        top: 136.5vw;
+        width: 52.76%;
+        &:before {
+            padding-bottom: 232.34%;
+        }
+    }
+    .middle_left {
+        left: 0;
+        top: 205.42vw;
+        width: 49%;
+        &:before {
+            padding-bottom: 200%;
+        }
+    }
+    .bottom_right {
+        right: 0;
+        top: 253.23vw;
+        width: 92.6%;
+        &:before {
+            padding-bottom: 141.9%;
+        }
+    }
+    .bottom_left {
+        left: 0;
+        top: 374vw;
+        width: 48.125%;
+        &:before {
+            padding-bottom: 126.6%;
+        }
+    }
+}
+
+.content {
+    @include mediaFrom($size1280) {
+        padding-top: 175px;
+    }
+    @include mediaRange($size960, $size1280) {
+        padding-top: 147px;
+    }
+    @include mediaTo($size960) {
+        padding-top: 88px;
+    }
+}
+
+//lets start
+.lets_start {
+    @extend %topPadding;
+    @extend %bottomPadding;
+    .inner_container {
+        display: flex;
+        padding: 20px;
+        border-radius: 100px;
+        justify-content: center;
+        align-items: center;
+        box-shadow: $mainShadow;
+        background: $light;
+    }
+    .section_subtitle {
+        margin-top: 8px;
+    }
+    .info_block {
+        flex: 1;
+        max-width: 880px;
+        padding: 20px;
+        margin: 0 auto;
+    }
+    .btn_block {
+        margin: 0 auto;
+        padding: 20px;
+    }
+    @include mediaRange($size960, $size1280) {
+        .inner_container,
+        .info_block,
+        .btn_block {
+            padding: 10px;
+        }
+    }
+    @include mediaRange($size768, $size960) {
+        .info_block,
+        .btn_block {
+            padding: 16px;
+        }
+        .section_title {
+            @include mfontSize(20);
+        }
+        .section_subtitle {
+            @include mfontSize(16)
+        }
+    }
+    @include mediaTo($size960) {
+        .inner_container {
+            padding: 0;
+            border-radius: 20px;
+        }
+    }
+    @include mediaTo($size768) {
+        .inner_container {
+            flex-wrap: wrap;
+            text-align: center;
+        }
+        .info_block,
+        .btn_block {
+            padding: 8px 12px;
+            @include colSize(12);
+        }
+        .section_title {
+            @include mfontSize(16);
+        }
+        .section_subtitle {
+            @include mfontSize(14)
+        }
+        .primary_btn {
+            margin-top: -2px;
+        }
+    }
+}
+
+.swiper-prev,
+.swiper-next {
+    margin: 20px $colPadding 0;
+    background: $white;
+    color: $siteColor;
+    border: none;
+    padding: 0;
+    display: inline-block;
+    vertical-align: top;
+    @extend %standardHover;
+    box-shadow: $mainShadow;
+    &:before {
+        display: block;
+        font-size: 6.4rem;
+        @include mediaRange($size960, $size1280) {
+            font-size: 5.6rem;
+        }
+        @include mediaTo($size960) {
+            font-size: 4.8rem;
+        }
+    }
+    
+}
+
+.swiper-prev {
+    border-radius: 40px 4px 40px 40px;
+}
+.swiper-next {
+    border-radius: 4px 40px 40px;
+}
+
+.swiper-initialized {
+    text-align: right;
+}
+
+.swiper-wrapper {
+    text-align: left;
+}
+
+h2.section_title {
+    @include animStyle(opacity 0.5s);
+    &:not(.active) {
+        opacity: 0;
+        ~ .section_subtitle,
+        ~ .description_block {
+            opacity: 0;
+        }
+    }
+
+    ~ .section_subtitle {
+        @include animStyle(opacity 0.5s 0.25s);
+    }
+    ~ .description_block {
+        @include animStyle(opacity 0.5s 0.5s);
+    }
+}
+
+.page_messages {
+    position: fixed;
+    overflow: hidden;
+    right: 0;
+    width: 100%;
+    max-width: 560px;
+    z-index: 11;
+    top: 195px;
+    padding: 0 $containerPadding;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    .message_block {
+        width: 100%;
+        background: $white;
+        box-shadow: $mainShadow;
+        display: flex;
+        border-radius: 50px;
+        align-items: center;
+        padding: 17px 20px;
+        margin-bottom: 20px;
+        img {
+            display: block;
+            flex: 0 0 48px;
+            width: 48px;
+            height: auto;
+            margin-right: 16px;
+        }
+        .message_text {
+            flex: 1;
+            @include fontSize(20);
+            font-family: $bold;
+            color: $siteColor;
+        }
+        .message_remove {
+            @extend %textUnSelect;
+            margin-right: -8px;
+            margin-left: 12px;
+            color: $siteColor;
+            cursor: pointer;
+            padding: 8px;
+            @extend %standardHover;
+            &:before {
+                display: block;
+                font-size: 3.2rem;
+            }
+        }
+        &:last-child {
+            margin-right: -120%;
+            animation: showHidePageMessage 1.75s forwards;
+        }
+       
+    }
+
+    @include mediaTo($size960) {
+        top: 108px;
+        max-width: 480px;
+        .message_block {
+            padding: 12px 16px;
+            .message_text {
+                @include mfontSize(16);
+            }
+            &:not(:last-child) {
+                margin-bottom: 16px;
+            }
+        } 
+    }
+}
+
+@keyframes showHidePageMessage {
+    to {
+        margin-right: 0;
+    }
+}
+
+.error_container {
+    padding: 20px $containerPadding 40px;
+    text-align: center;
+    max-width: 1000px;
+    margin: 0 auto;
+    .error_num {
+        @include fontSize(200);
+        font-family: $bold;
+        color: $siteColor;
+        margin-bottom: 12px;
+    }
+    .standard_text {
+        text-decoration: underline;
+    }
+    .back_home {
+        display: inline-block;
+        vertical-align: top;
+        @include fontSize(20);
+        color: $siteColor;
+        @extend %standardHover;
+        text-decoration: underline;
+        margin-top: 20px;
+    }
+    @include mediaRange($size960, $size1280) {
+        .error_num {
+            @include fontSize(160);
+        }
+        .back_home {
+            @include fontSize(16);
+        }
+    }
+    @include mediaTo($size960) {
+        .error_num {
+            @include mfontSize(140);
+        }
+        .back_home {
+            @include mfontSize(14);
+        }
+    }
+}
+
+.content:has(.error_container) {
+    display: flex;
+    align-items: center;
+}

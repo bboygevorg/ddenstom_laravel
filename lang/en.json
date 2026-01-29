@@ -1,0 +1,13 @@
+{
+    "# advertisements": "No advertisement|1 advertisement|{count} advertisements",
+    "# blogs": "No blog|1 blog|{count} blogs",
+    "# certificates": "No certificate|1 certificate|{count} certificates",
+    "# doctors": "No doctor|1 doctor|{count} doctors",
+    "# equipment": "No equipment|1 equipment|{count} equipment",
+    "# equipments": "No equipment|1 equipment|{count} equipments",
+    "# floors": "No floor|1 floor|{count} floors",
+    "# partners": "No partner|1 partner|{count} partners",
+    "# promotions": "No promotion|1 promotion|{count} promotions",
+    "# services": "No service|1 service|{count} services",
+    "# works": "No work|1 work|{count} works"
+}

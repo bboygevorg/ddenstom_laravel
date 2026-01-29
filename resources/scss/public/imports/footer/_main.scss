@@ -1,0 +1,165 @@
+.footer {
+    opacity: 0;
+    position: relative;
+    @extend %opacity300;
+    z-index: 10;
+    &:before {
+        display: block;
+        content: "";
+        @extend %topPadding;
+    }
+    &_top {
+        position: relative;
+        z-index: 2;
+        background: $siteColor;
+        color: $white;
+        .page_container {
+            display: flex;
+        }
+    }
+    &_image {
+        @extend %coverLayer;
+        object-fit: cover;
+        z-index: -1;
+        opacity: 0.2;
+    }
+    &_middle {
+        .page_container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+    }
+    &_bottom {
+        background: rgba($siteColor, 0.2);
+    }
+    .logo_block img {
+        display: block;
+        object-fit: contain;
+        width: 164px;
+        height: 68px;
+    }
+    
+    &_menu {
+        flex: 1;
+        margin-top: -16px;
+        > ul {
+            margin: 0;
+            padding: 0;
+            list-style-type: none;
+            @include colCount(3);
+            > li {
+                padding-top: 16px;
+                max-width: 142px;
+                margin-left: auto;
+                > a {
+                    font-family: $bold;
+                }
+            }
+            ul {
+                @extend %standardList;
+                li {
+                    margin-top: 16px;
+                }
+            }
+        }
+        a {
+            display: inline-block;
+            vertical-align: top;
+            color: inherit;
+        }
+        
+     
+    }
+    .services_info {
+        color: $siteColor;
+    }
+    .payment_methods {
+        display: flex;
+        margin: 0 -4px;
+        img {
+            display: block;
+            width: 35px;
+            height: 24px;
+            margin: 0 4px;
+        }
+    }
+    .policy_menu {
+        @extend %standardList;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        white-space: nowrap;
+        li {
+            padding: 5px 10px;
+        }
+        a {
+            display: block;
+            white-space: nowrap;
+            @extend %standardHover;
+        }
+    }
+}
+
+.socials_list {
+    @extend %standardRowList;
+    a {
+        display: block;
+        font-size: 0;
+        line-height: 0;
+        margin: 0 10px;
+        border-radius: 50%;
+        background: $white;
+        color: $siteColor;
+        box-shadow: $mainShadow;
+        @extend %standardHover;
+        &:before {
+            display: block;
+            font-size: 4.2rem;
+        }
+    }
+}
+
+.back_to_top {
+    font-size: 0;
+    line-height: 0;
+    @extend %linkTypeBtn;
+    @extend %centerBlock;
+    @extend %iconElement;
+    @extend %all300;
+    @extend .icon_right;
+    border-radius: 50%;
+    background: $siteColor;
+    color: $white;
+    position: fixed;
+    bottom: $containerPadding;
+    z-index: 30;
+    box-shadow: $mainShadow;
+    &:not(.active) {
+        z-index: 0;
+        opacity: 0;
+        pointer-events: none;
+    }
+    &:before {
+        display: block;
+        font-size: 6.4rem;
+        @include transStyle(rotate(-90deg));
+    }
+    @media (hover: hover) {
+        &:hover {
+            background: $secondColor;
+        }
+    }
+    @include mediaFrom($containerWidth + 2 * $containerPadding)  {
+        right: 50%;
+        margin-right: -0.5 * $containerWidth;
+    }
+    @include mediaTo($containerWidth + 2 * $containerPadding) {
+        right: $containerPadding;
+    }
+    @include mediaTo($size960) {
+        &:before {
+            font-size: 4.8rem;
+        }
+    }
+}

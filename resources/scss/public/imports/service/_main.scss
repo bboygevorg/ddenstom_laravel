@@ -1,0 +1,333 @@
+.about_service {
+    @extend %topPadding;
+    text-align: center;
+    @include zIndex(2);
+    .description_block {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .main_info {
+        margin: 80px $rowMargin 0;
+        display: flex;
+        justify-content: flex-end;
+        text-align: left;
+    }
+    .info_block {
+        flex: 0 0 41.67%;
+        max-width: 484px;
+        padding: 0 $colPadding;
+        align-self: center;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .pricelist_link {
+        @include fontSize(24);
+        color: inherit;
+        font-family: $bold;
+        display: block;
+        @extend %standardHover;
+        text-decoration: underline;
+        margin-top: 20px;
+    }
+    .primary_btn {
+        margin-top: 20px;
+    }
+    .image_block {
+        flex: 0 0 58.33%;
+        max-width: 58.33%;
+        padding: 0 $colPadding;
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 832 / 289;
+            object-fit: cover;
+            border-radius: 150px 4px 300px 150px;
+        }
+    }
+    
+    ~ {
+        .lets_start,
+        .doctors_section,
+        .guaranty_section,
+        .pricelist_section {
+            padding-bottom: 0;
+            margin-top: -20px;
+        }
+    }
+}
+
+.gallery_section,
+.guaranty_section {
+    @extend %topPadding;
+    text-align: center;
+    .standard_text {
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 1197px;
+    }
+    .gallery_list {
+        text-align: right;
+        margin: 0 $rowMargin -20px;
+        padding-bottom: 20px;
+        @include overHidden;
+        ul {
+            @extend %standardList;
+            display: flex;
+            flex-wrap: wrap;
+        }
+        &:not(.swiper-initialized) .swiper-slide,
+        li {
+            @include colSize(3);
+        }
+    }
+    .swiper-wrapper {
+        margin-top: 20px;
+    }
+    .swiper-slide,
+    li {
+        padding-top: 20px;
+        padding-left: $colPadding;
+        padding-right: $colPadding;
+        a {
+            display: block;
+            @include overHidden;
+            @extend %scaleHover;
+            @include animStyle(opacity 0.5s);
+            &:not(.showed) {
+                opacity: 0;
+            }
+        }
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 345 / 194;
+            object-fit: cover;
+        }
+    }
+    .view_more {
+        margin: 20px 10px 0;
+        vertical-align: middle;
+    }
+}
+
+.gallery_section {
+    @extend %bottomPadding;
+    .gallery_list:before {
+        display: block;
+        content: "";
+        height: 60px;
+    }
+}
+
+.view_more {
+    display: inline-block;
+    vertical-align: top;
+    @include fontSize(24);
+    font-family: $bold;
+    text-decoration: underline !important;
+    @extend %standardHover;
+}
+
+.pricelist_section {
+    max-width: 1195 + 2 * $containerPadding;
+    padding-left: $containerPadding;
+    padding-right: $containerPadding;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    @extend %topPadding;
+    @extend %bottomPadding;
+    .all_price_btn {
+        text-align: right;
+        margin-top: 20px;
+    }
+    .standard_text + .list_group {
+        padding-top: 80px;
+    }
+    .list_group {
+        padding-top: 40px;
+        text-align: left;
+        .price_list li {
+            opacity: 1;
+        }
+        &.opened .group_title:before {
+            @extend %horizontalRotate;
+        }
+    }
+    .group_title {
+        width: 100%;
+        border: none;
+        border-radius: 40px;
+        padding: 10px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        text-align: left;
+        @include fontSize(24);
+        font-family: $bold;
+        color: inherit;
+        @extend %standardHover;
+        background: $white;
+        position: relative;
+        z-index: 2;
+        height: 68px;
+        &:before {
+            order: 2;
+            font-size: 4.8rem;
+            color: $siteColor;
+            margin-left: 20px;
+            margin-right: -12px;
+        }
+    }
+    .group_inner {
+        display: none;
+    }
+}
+
+.price_list {
+    text-align: left;
+    @extend %standardList;
+    &:before {
+        display: block;
+        content: "";
+        height: 20px;
+    }
+    li {
+        margin: 0 $rowMargin;
+        display: flex;
+        position: relative;
+        z-index: 2;
+        &:before {
+            @include psevdoAbs;
+            top: 0;
+            left: $colPadding;
+            right: $colPadding;
+            height: 100%;
+            background: $siteColor;
+            opacity: 0;
+            z-index: -1;
+            @extend %opacity300;
+        }
+        @include animStyles(all 0.3s, opacity 0.5s);
+        &:not(.showed) {
+            opacity: 0;
+        }
+        span {
+            flex: auto;
+            width: 40%;
+            margin: 0 $colPadding;
+            color: inherit;
+        }
+        &:not(.list_title) {
+            @include fontSize(20);
+            span {
+                color: inherit;
+                border-bottom: 1px solid;
+                padding: 20px;
+            }
+            a {
+               
+                display: inline-block;
+                vertical-align: top;
+                color: inherit;
+            }
+            @media (hover: hover) {
+                &:hover {
+                    color: $white;
+                    &:before {
+                        opacity: 1;
+                    }
+                    a {
+                        text-decoration: underline $white;
+                        @include animStyle(opacity 0.3s);
+                        &:hover {
+                            opacity: 0.7;
+                        }
+                    }
+
+                }
+            }
+        }
+        &.list_title {
+            @include fontSize(24);
+            font-family: $bold;
+            span {
+                padding: 10px 20px;
+                position: relative;
+                background: $creamyF3;
+                &:before {
+                    @include psevdoAbs;
+                    left: 0;
+                    top: 0;
+                    height: 100%;
+                    border-left: 4px solid $siteColor;
+                }
+            }
+        }
+    }
+}
+
+.similar_links {
+    @extend %topPadding;
+    @extend %bottomPadding;
+    margin: -20px auto 0;
+    text-align: center;
+    max-width: 1195 + 2 * $containerPadding;
+    padding-left: $containerPadding;
+    padding-right: $containerPadding;
+    ul {
+        @extend %standardRowList;
+        justify-content: center;
+        li {
+            padding: 20px $colPadding 0;
+        }
+        a {
+            display: block;
+            text-decoration: underline !important;
+            @extend %standardHover;
+        }
+    }
+}
+
+.service_desc {
+    margin: 80px auto 0;
+    max-width: 1197px;
+    @extend .standard_text;
+    h1, h2, h3, h4, h5 {
+        margin: 0;
+        padding-bottom: 20px;
+        font-family: $bold;
+        color: $textColor;
+        @include mediaFrom($size1280) {
+            font-size: 2.4rem;
+        }
+        @include mediaRange($size960, $size1280) {
+            font-size: 2.0rem;
+        }
+        @include mediaTo($size960) {
+            font-size: 1.6rem;
+        }
+    }
+    p {
+        margin: 0;
+        + p {
+            margin-top: 20px;
+        }
+        + {
+            h1, h2, h3, h4, h5 {
+                @include mediaFrom($size1280) {
+                    margin-top: 80px;
+                }
+                @include mediaRange($size960, $size1280) {
+                    margin-top: 60px;
+                }
+                @include mediaTo($size960) {
+                    margin-top: 20px;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,205 @@
+@include mediaFrom($size1440) {
+    .header .main_menu > li {
+        > .submenu_list {
+            left: 30px;
+            > li {
+                padding: 10px 40px; 
+            }
+            .submenu_list {
+                width: 460px;       
+                > li {
+                    padding: 8px 40px;
+                }
+                ul li {
+                    padding: 20px 40px 0;
+                }
+            }
+        }
+    }
+}
+
+@include mediaRange($size1280, $size1440) {
+    .header .main_menu > li {
+        padding-left: 20px;
+        padding-right: 20px;
+        &:after {
+            width: 72px;
+            margin-left: -36px;
+        }
+        > .submenu_list {
+            left: 20px;
+            width: 250px;
+            > li {
+                padding: 10px 30px; 
+            }
+            .submenu_list {
+                width: 420px;
+               
+                > li {
+                    padding: 8px 30px;
+                }
+                
+                ul li {
+                    padding: 20px 30px 0;
+                }
+            }
+        }
+    }
+}
+
+@include mediaFrom($size1280) {
+    .header {
+        .sign_btn {
+            @include fontSize(20);
+            padding: 0 30px;
+            height: 47px;
+        }
+        .main_menu {
+            > li > .submenu_list {
+                min-width: 270px;
+            }
+            .submenu_list > li {
+                > a,
+                > div {
+                    @include fontSize(20);
+                }
+            }
+        }
+    }
+}
+
+@include mediaRange($size960, $size1280) {
+    .header {
+        .sign_btn {
+            @include fontSize(16);
+            padding: 0 24px;
+            height: 40px;
+        }
+        .search_block {
+            display: flex;
+            justify-content: flex-end;
+            max-width: 44px;
+            align-items: flex-start;
+        }
+        .search_form {
+            @include animStyle(all 0.5s);
+            flex: 0 0 44px;
+            max-width: 44px;
+            justify-content: flex-start;
+        }
+        .search_field {
+            flex: 0 0 276px;
+            max-width: 276px;
+        }
+        .main_logo img {
+            height: 60px;
+        }
+        .main_menu > li {
+            padding: 0 15px 30px;
+            margin-top: 24px;
+            &:after {
+                width: 56px;
+                margin-left: -28px;
+            }
+            > a {
+                @include fontSize(20);
+                min-height: 24px;
+            }
+            > .submenu_list {
+                left: 15px;
+                width: 220px;
+                > li {
+                    padding: 8px 15px; 
+                    > a,
+                    > div {
+                        @include fontSize(18);
+                    }
+                }
+                .submenu_list {
+                    width: 360px;     
+                    > a,
+                    > div {
+                        @include fontSize(18);
+                    }  
+                    > li {
+                        padding: 6px 15px;
+                    }
+                    ul li {
+                        padding: 15px 15px 0;
+                        @include fontSize(14);
+                    }
+                }
+            }
+        }
+    }
+    .search_opened .search_form {
+        flex: 0 0 320px;
+        max-width: 320px;
+    }
+}
+
+@include mediaFrom($size960) {
+    .header {
+        @include animStyle(all 0.5s);
+        &.solid {
+            background: $white;
+            box-shadow: 0px 4px 20px rgba($textColor, 0.1);
+        }
+        .menu_btn {
+            display: none;
+        }
+        
+        .submenu_list {
+            position: absolute;
+            box-shadow: $mainShadow;
+            &:before,
+            &:after {
+                display: block;
+                content: "";
+                height: 20px;
+            }
+            a {
+                display: inline-block;
+                vertical-align: top;
+            }
+            > li {
+                > a,
+                > div {
+                    font-family: $bold;
+                }
+                &:not(:first-child) {
+                    margin-top: 8px;
+                }
+            }
+        }
+    
+        .main_menu {
+            display: flex;
+            > li {
+                &:has(.current_page) {
+                    > a,
+                    &:after {
+                        color: $siteColor;
+                    }
+                }
+                > .submenu_list {
+                    top: 100%;
+                    background: $white;
+                    > li {
+                        @include animStyle(background-color 0.3s);
+                        &.opened {
+                            background: $light;
+                            > a {
+                                color: $siteColor;
+                            }
+                        }
+                    }
+                    .submenu_list {
+                        top: 0;
+                        left: 100%;
+                    }
+                }
+            }
+        }
+    }
+}

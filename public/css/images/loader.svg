@@ -1,0 +1,166 @@
+<svg width="129" height="80" viewBox="0 0 129 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g class="teeth">
+        <path d="M32.19 64.92H14.86V28.84C14.86 24.05 18.74 20.17 23.53 20.17C28.32 20.17 32.2 24.05 32.2 28.84V64.92H32.19Z" fill="url(#paint1_linear_401_7917)"/>
+        <path d="M53.18 68.92H35.85V17.97C35.85 13.18 39.73 9.3 44.52 9.3C49.31 9.3 53.19 13.18 53.19 17.97V68.92H53.18Z" fill="url(#paint0_linear_401_7917)"/>
+        <path d="M74.17 72.92H56.84V8.67C56.84 3.88 60.72 0 65.51 0C70.3 0 74.18 3.88 74.18 8.67V72.92H74.17Z" fill="url(#paint2_linear_401_7917)"/>
+        <path d="M95.16 68.92H77.83V17.97C77.83 13.18 81.71 9.3 86.5 9.3C91.29 9.3 95.17 13.18 95.17 17.97V68.92H95.16Z" fill="url(#paint3_linear_401_7917)"/>
+        <path d="M116.15 63.85H98.8199V28.84C98.8199 24.05 102.7 20.17 107.49 20.17C112.28 20.17 116.16 24.05 116.16 28.84V63.85H116.15Z" fill="url(#paint4_linear_401_7917)"/>
+    </g>
+    <path class="gum" d="M0.609985 55.14C6.15999 56.76 11.54 58.19 16.93 59.44C22.3 60.71 27.64 61.8 32.96 62.69C38.29 63.57 43.58 64.3 48.88 64.77C54.18 65.24 59.46 65.49 64.75 65.53C70.04 65.61 75.31 65.29 80.59 64.88L84.55 64.51L88.51 64.01L90.5 63.77L92.48 63.45L96.46 62.84C99.08 62.28 101.78 61.92 104.41 61.27C105.74 60.99 107.07 60.68 108.42 60.42L112.42 59.43C115.14 58.86 117.77 58.01 120.52 57.35C123.25 56.64 125.94 55.78 128.8 55.14C120.54 63.26 110.34 69.25 99.38 73.45C88.37 77.53 76.51 79.61 64.69 79.52C52.87 79.43 41.08 77.36 30.11 73.27C24.63 71.23 19.32 68.76 14.34 65.77C11.85 64.28 9.42998 62.66 7.11998 60.91C4.80998 59.16 2.57999 57.29 0.609985 55.14Z" fill="url(#paint5_linear_401_7917)"/>
+    <style>
+        .teeth path {
+            transform-origin: bottom center;
+            opacity: 0;
+        }
+
+        path {
+            animation: 1.75s linear infinite;
+        }
+
+        .gum {
+            transform-origin: bottom left;
+            opacity: 0;
+            animation-name: showGum ;
+        }
+
+        .teeth path:nth-child(1) {
+            animation-name: showTeeth1 ;
+        }
+        .teeth path:nth-child(2) {
+            animation-name: showTeeth2 ;
+        }
+        .teeth path:nth-child(3) {
+            animation-name: showTeeth3 ;
+        }
+        .teeth path:nth-child(4) {
+            animation-name: showTeeth4 ;
+        }
+        .teeth path:nth-child(5) {
+            animation-name: showTeeth5 ;
+        }
+
+        @keyframes showGum {
+            0% {
+                opacity: 0;
+            }
+            10% {
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes showTeeth1 {
+            0% {
+                opacity: 0;
+            }
+            20% {
+                opacity: 0;
+            }
+            35% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+        @keyframes showTeeth2 {
+            0% {
+                opacity: 0;
+            }
+            30% {
+                opacity: 0;
+            }
+            45% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+        @keyframes showTeeth3 {
+            0% {
+                opacity: 0;
+            }
+            40% {
+                opacity: 0;
+            }
+            55% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+        @keyframes showTeeth4 {
+            0% {
+                opacity: 0;
+            }
+            50% {
+                opacity: 0;
+            }
+            65% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+        @keyframes showTeeth5 {
+            0% {
+                opacity: 0;
+            }
+            60% {
+                opacity: 0;
+            }
+            75% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+    </style>
+    <defs>
+        <linearGradient id="paint0_linear_401_7917" x1="44.5099" y1="68.9158" x2="44.5099" y2="9.3026" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#1E448A"/>
+            <stop offset="0.2539" stop-color="#21498E"/>
+            <stop offset="0.6464" stop-color="#2F569C"/>
+            <stop offset="1" stop-color="#3D65B0"/>
+        </linearGradient>
+        <linearGradient id="paint1_linear_401_7917" x1="23.5179" y1="64.9158" x2="23.5179" y2="20.1703" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#1E448A"/>
+            <stop offset="0.2539" stop-color="#21498E"/>
+            <stop offset="0.6464" stop-color="#2F569C"/>
+            <stop offset="1" stop-color="#3D65B0"/>
+        </linearGradient>
+        <linearGradient id="paint2_linear_401_7917" x1="65.502" y1="72.9158" x2="65.502" y2="0" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#1E448A"/>
+            <stop offset="0.2539" stop-color="#21498E"/>
+            <stop offset="0.6464" stop-color="#2F569C"/>
+            <stop offset="1" stop-color="#3D65B0"/>
+        </linearGradient>
+        <linearGradient id="paint3_linear_401_7917" x1="86.494" y1="68.9158" x2="86.494" y2="9.3026" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#1E448A"/>
+            <stop offset="0.2539" stop-color="#21498E"/>
+            <stop offset="0.6464" stop-color="#2F569C"/>
+            <stop offset="1" stop-color="#3D65B0"/>
+        </linearGradient>
+        <linearGradient id="paint4_linear_401_7917" x1="107.486" y1="63.8497" x2="107.486" y2="20.1703" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#1E448A"/>
+            <stop offset="0.2539" stop-color="#21498E"/>
+            <stop offset="0.6464" stop-color="#2F569C"/>
+            <stop offset="1" stop-color="#3D65B0"/>
+        </linearGradient>
+        <linearGradient id="paint5_linear_401_7917" x1="64.7019" y1="79.5349" x2="64.7019" y2="49.0603" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#1E448A"/>
+            <stop offset="0.2539" stop-color="#21498E"/>
+            <stop offset="0.6464" stop-color="#2F569C"/>
+            <stop offset="1" stop-color="#3D65B0"/>
+        </linearGradient>
+    </defs>
+</svg>

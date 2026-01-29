@@ -1,0 +1,34 @@
+@include mediaRange($size960, $size1280) {
+    .about_doctor {
+        .image_block {
+           @include colSize(5);
+        }
+        .detail_block {
+            @include fontSize(20);
+            margin-top: 16px;
+        }
+        .primary_btn,
+        .primary_btn + .detail_block,
+        .description_block + .detail_block {
+            margin-top: 24px;
+        }
+        .description_block {
+            @include fontSize(16);
+        }
+    }
+
+    .pricelist_section .group_title {
+        height: 48px;
+        @include fontSize(20);
+        &:before {
+            font-size: 3.6rem;
+        }
+    }
+
+    .gallery_section .gallery_list:before {
+        display: block;
+        content: "";
+        height: 40px;
+    }
+}
+

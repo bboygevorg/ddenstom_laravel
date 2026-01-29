@@ -1,0 +1,36 @@
+.about_doctor {
+    @extend %topPadding;
+    .image_block {
+        flex: 0 0 480px;
+        max-width: 480px;
+        padding: 0 $colPadding;
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            border-radius: 0 360px 360px;
+        }
+    }
+    .info_block {
+        flex: 1;
+        max-width: 730px;
+        padding: 0 $colPadding;
+    }
+    .detail_block {
+        margin-top: 20px;
+        @include fontSize(24);
+        font-family: $bold;
+    }
+    .primary_btn,
+    .primary_btn + .detail_block,
+    .description_block + .detail_block {
+        margin-top: 40px;
+    }
+    .description_block {
+        margin-top: 10px;
+        @include fontSize(20);
+        color: $description;
+    }
+}

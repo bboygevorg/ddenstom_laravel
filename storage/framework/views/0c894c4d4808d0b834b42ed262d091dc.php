@@ -1,0 +1,2 @@
+<img class="<?php echo e($class); ?>" src="<?php echo e(url(config('typicms.logo'))); ?>" alt="<?php echo e(TypiCMS::title()); ?>" width="128" height="96" />
+<?php /**PATH C:\xampp\htdocs\ddenstom_laravel\resources\views/vendor/core/public/_logo.blade.php ENDPATH**/ ?>

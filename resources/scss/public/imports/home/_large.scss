@@ -1,0 +1,305 @@
+@include mediaRange($size960, $size1280) {
+    .main_section,
+    .info_section {
+        .sale_sticker {
+            padding: 8px 30px;
+            @include fontSize(20);
+        }
+        
+    }
+}
+
+//about_section
+
+@include mediaRange($size1280, $size1440) {
+    .about_section {
+        .stat_count {
+            @include fontSize(70);
+            padding-right: 70px;
+        }
+        .stat_type {
+            @include fontSize(30);
+            padding: 18px 30px;
+            width: 270px;
+            margin-top: 16px;
+            &:before {
+                right: 43px;
+            }
+        }
+        .stats_list li {
+            padding: 20px 10px 70px;
+        }
+    }
+}
+
+@include mediaRange($size960, $size1280) {
+    .about_section {
+        .image_inner {
+            max-width: 448px;
+            padding: 14px;
+        }
+        .stat_count {
+            @include fontSize(60);
+            padding-right: 60px;
+        }
+        .stat_type {
+            @include fontSize(24);
+            padding: 14px 20px;
+            width: 210px;
+            margin-top: 12px;
+            &:before {
+                right: 31px;
+            }
+        }
+        .stats_list li {
+            padding: 15px 10px 50px;
+        }
+        .section_head {
+            padding-bottom: 60px;
+        }
+    }
+}
+
+@include mediaRange($size960, $size1440) {
+    .about_section .stat_type {
+        margin-right: 24px;
+    }
+}
+
+//services section 
+
+@include mediaRange($size1280, $size1440) {
+    .services_section .actions_block {
+        a, button {
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+    }   
+
+    
+}
+@include mediaFrom($size1280) {
+    .sub_services .services_list > li {
+        width: 25%;
+    }
+}
+@include mediaRange($size960, $size1280) {
+    .all_services,
+    .services_section {
+        .services_list {
+            &:before {
+                height: 30px;
+            }
+            li {
+                @include colSize(4);
+                margin-top: 30px;
+                
+            }
+        }
+        .service_name {
+            @include fontSize(20);
+            min-height: 46px;
+        }
+        .service_link {
+            @include fontSize(20);
+        }
+        
+    }
+    .services_section {
+        .services_list li:nth-child(n+6):not(:last-child) {
+            display: none;
+        }
+        .actions_block {
+            a, button {
+                margin: 16px 0;
+                padding: 8px 20px;
+                @include fontSize(20);
+            }
+        }
+    }
+
+    .sub_services {
+        .services_list {
+            padding-top: 30px;
+            > li {
+                margin-top: 30px;
+                width: 33.33%;
+                > a {
+                    @include fontSize(20);
+                    min-height: 46px;
+                }
+            }
+        }
+    }
+    
+}
+
+//doctors section 
+
+@include mediaRange($size960, $size1280) {
+    .doctors_section {
+        .doctors_slider {
+            margin-top: 60px;
+        }
+        .doctor_name {
+            @include fontSize(20);
+        }
+        .doctors_list {
+            &:before {
+                height: 30px;
+            }
+            li {
+                margin-top: 30px;
+            }
+        }
+    }
+    
+    .property_section {
+        .equipments_slider,
+        .equipment_list li {
+            margin-top: 60px;
+            
+        }
+        .equipment_block .name_block {
+            @include fontSize(20);
+        }
+    }
+
+    .partners_slider {
+        margin-top: 60px;
+    }
+
+    .standard_textpage .inner_text {
+        margin-top: 60px;
+        @include fontSize(16);
+    }
+}
+
+//contacts
+
+@include mediaRange($size960, $size1280) {
+    .all_services,
+    .services_section,
+    .doctors_section,
+    .property_section,
+    .contact_form,
+    .contacts_section {
+        .section_subtitle {
+            @include fontSize(24);
+        }
+    }
+    .contact_form {
+        .form_fields {
+            margin-top: 60px;
+        }
+        .terms_agree {
+            max-width: 560px;
+        }
+    }
+
+    .contacts_section {
+        .contacts_col {
+            margin-top: 60px;
+        }
+        .contacts_list {
+            li {
+                padding-left: 30px;
+                padding-right: 30px;
+            }
+            .info_block {
+                @include fontSize(20);
+            }
+            .root_btn {
+                margin-left: 30px;
+                @include fontSize(20);
+            }
+        }
+        .socials_list {
+            padding-left: 30px;
+            padding-right: 30px;
+        }
+    }
+
+    .map_block,
+    .about_promotion {
+        margin-top: 60px;
+    }
+
+    .partners_slider:not(.swiper-initialized) .swiper-slide {
+        @include colSize(2.4)
+    };
+
+    .promotions_list {
+        &:before {
+            height: 30px;
+        }
+        li {
+            margin-top: 30px;
+        }
+    }
+    
+    .promotion_block {
+        .promotion_title {
+            @include fontSize(20);
+        }
+        .btn_block {
+            @include fontSize(20);
+            margin-top: 16px;
+        }
+    }
+
+    .about_promotion {
+        .contact_btn {
+            margin-top: 32px;
+        }
+    }
+
+    .conditions_block {
+        padding: 32px 4%;
+        margin-top: 60px;
+        .discount_block {
+            padding-top: 30px;
+            padding-bottom: 30px;
+            margin-right: 30px;
+        }
+        .discount_size {
+            @include fontSize(72);
+        }
+        .discount_label {
+            @include fontSize(30);
+        }
+    }
+
+    .docs_list,
+    .interesting_info .info_list {
+        &:before {
+            height: 30px;
+        }
+        li {
+            margin-top: 30px;
+        }
+    }
+
+    .docs_list .doc_info {
+        @include fontSize(16);
+    }
+}
+
+@include mediaRange($size960, $size1280) {
+    .search_results {
+        .results_list {
+            max-width: 840px;
+            margin-top: 10px;
+            li {
+                padding-top: 30px;
+            }
+        }
+        .result_title,
+        .result_link {
+            @include fontSize(20);
+        }
+        .result_title {
+            min-height: 46px;
+        }
+    }
+}

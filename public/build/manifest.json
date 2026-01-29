@@ -1,0 +1,141 @@
+{
+  "fonts/PTAstraSans-Bold/PTAstraSans-Bold.eot": {
+    "file": "assets/PTAstraSans-Bold-53e2e004.eot",
+    "src": "fonts/PTAstraSans-Bold/PTAstraSans-Bold.eot"
+  },
+  "fonts/PTAstraSans-Bold/PTAstraSans-Bold.ttf": {
+    "file": "assets/PTAstraSans-Bold-00bd9000.ttf",
+    "src": "fonts/PTAstraSans-Bold/PTAstraSans-Bold.ttf"
+  },
+  "fonts/PTAstraSans-Bold/PTAstraSans-Bold.woff": {
+    "file": "assets/PTAstraSans-Bold-75c77906.woff",
+    "src": "fonts/PTAstraSans-Bold/PTAstraSans-Bold.woff"
+  },
+  "fonts/PTAstraSans-Bold/PTAstraSans-Bold.woff2": {
+    "file": "assets/PTAstraSans-Bold-394e5d5e.woff2",
+    "src": "fonts/PTAstraSans-Bold/PTAstraSans-Bold.woff2"
+  },
+  "fonts/PTAstraSans-Regular/PTAstraSans-Regular.eot": {
+    "file": "assets/PTAstraSans-Regular-0e8a20e5.eot",
+    "src": "fonts/PTAstraSans-Regular/PTAstraSans-Regular.eot"
+  },
+  "fonts/PTAstraSans-Regular/PTAstraSans-Regular.ttf": {
+    "file": "assets/PTAstraSans-Regular-58988e84.ttf",
+    "src": "fonts/PTAstraSans-Regular/PTAstraSans-Regular.ttf"
+  },
+  "fonts/PTAstraSans-Regular/PTAstraSans-Regular.woff": {
+    "file": "assets/PTAstraSans-Regular-1022f7dd.woff",
+    "src": "fonts/PTAstraSans-Regular/PTAstraSans-Regular.woff"
+  },
+  "fonts/PTAstraSans-Regular/PTAstraSans-Regular.woff2": {
+    "file": "assets/PTAstraSans-Regular-694a061b.woff2",
+    "src": "fonts/PTAstraSans-Regular/PTAstraSans-Regular.woff2"
+  },
+  "fonts/icons/icomoon.eot": {
+    "file": "assets/icomoon-5f61fa54.eot",
+    "src": "fonts/icons/icomoon.eot"
+  },
+  "fonts/icons/icomoon.ttf": {
+    "file": "assets/icomoon-15d10df5.ttf",
+    "src": "fonts/icons/icomoon.ttf"
+  },
+  "fonts/icons/icomoon.woff": {
+    "file": "assets/icomoon-b355236c.woff",
+    "src": "fonts/icons/icomoon.woff"
+  },
+  "node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff": {
+    "file": "assets/bootstrap-icons-f55513b7.woff",
+    "src": "node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff"
+  },
+  "node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff2": {
+    "file": "assets/bootstrap-icons-6c757103.woff2",
+    "src": "node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff2"
+  },
+  "resources/images/envelope.svg": {
+    "file": "assets/envelope-2afeb8f4.svg",
+    "src": "resources/images/envelope.svg"
+  },
+  "resources/images/facebook.svg": {
+    "file": "assets/facebook-9e9d88bd.svg",
+    "src": "resources/images/facebook.svg"
+  },
+  "resources/images/linkedin.svg": {
+    "file": "assets/linkedin-000c7da9.svg",
+    "src": "resources/images/linkedin.svg"
+  },
+  "resources/images/twitter.svg": {
+    "file": "assets/twitter-7e1d1468.svg",
+    "src": "resources/images/twitter.svg"
+  },
+  "resources/images/whatsapp.svg": {
+    "file": "assets/whatsapp-e9981bab.svg",
+    "src": "resources/images/whatsapp.svg"
+  },
+  "resources/js/admin.css": {
+    "file": "assets/admin-10e81829.css",
+    "src": "resources/js/admin.css"
+  },
+  "resources/js/admin.js": {
+    "css": [
+      "assets/admin-10e81829.css"
+    ],
+    "file": "assets/admin-0365cb26.js",
+    "isEntry": true,
+    "src": "resources/js/admin.js"
+  },
+  "resources/js/fancybox.js": {
+    "file": "assets/fancybox-85e56594.js",
+    "isEntry": true,
+    "src": "resources/js/fancybox.js"
+  },
+  "resources/js/includes/index.js": {
+    "file": "assets/index-82b465f3.js",
+    "isEntry": true,
+    "src": "resources/js/includes/index.js"
+  },
+  "resources/js/includes/swiper.js": {
+    "file": "assets/swiper-b0bf47c2.js",
+    "isEntry": true,
+    "src": "resources/js/includes/swiper.js"
+  },
+  "resources/js/masonry.js": {
+    "file": "assets/masonry-4ed993c7.js",
+    "isEntry": true,
+    "src": "resources/js/masonry.js"
+  },
+  "resources/scss/admin.scss": {
+    "file": "assets/admin-130f6c82.css",
+    "isEntry": true,
+    "src": "resources/scss/admin.scss"
+  },
+  "resources/scss/fancybox.css": {
+    "file": "assets/fancybox-116c4e32.css",
+    "isEntry": true,
+    "src": "resources/scss/fancybox.css"
+  },
+  "resources/scss/index-l.scss": {
+    "file": "assets/index-l-5d3aca4b.css",
+    "isEntry": true,
+    "src": "resources/scss/index-l.scss"
+  },
+  "resources/scss/index-m.scss": {
+    "file": "assets/index-m-f09b61ec.css",
+    "isEntry": true,
+    "src": "resources/scss/index-m.scss"
+  },
+  "resources/scss/index.scss": {
+    "file": "assets/index-aaa56e8f.css",
+    "isEntry": true,
+    "src": "resources/scss/index.scss"
+  },
+  "resources/scss/public.scss": {
+    "file": "assets/public-778f925a.css",
+    "isEntry": true,
+    "src": "resources/scss/public.scss"
+  },
+  "resources/scss/swiper.min.css": {
+    "file": "assets/swiper.min-8ce96a95.css",
+    "isEntry": true,
+    "src": "resources/scss/swiper.min.css"
+  }
+}

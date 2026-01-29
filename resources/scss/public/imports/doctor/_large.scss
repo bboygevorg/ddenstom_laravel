@@ -1,0 +1,54 @@
+@include mediaRange($size960, $size1280) {
+    .about_service .pricelist_link,
+    .view_more {
+        @include fontSize(20);
+    }
+
+    .service_desc {
+        margin-top: 60px;
+    }
+
+    .about_service {
+        .main_info {
+            margin-top: 60px;
+        }
+        .pricelist_link,
+        .primary_btn {
+            margin-top: 16px;
+        }
+    }
+
+    .price_list {
+        li {
+            &:not(.list_title) {
+                @include fontSize(16);
+                span {
+                    padding: 16px;
+                }
+            }
+            &.list_title {
+                @include fontSize(20);
+                span {
+                    padding: 10px 16px;
+                    &:before {
+                        border-left-width: 3px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@include mediaFrom($size960) {
+    .guaranty_section .view_more {
+        ~ {
+            .swiper-prev {
+                vertical-align: middle;
+                margin-left: 30px;
+            }
+            .swiper-next {
+                vertical-align: middle;
+            }
+        }
+    }
+}

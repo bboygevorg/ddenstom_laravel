@@ -1,0 +1,300 @@
+.header {
+  z-index: 100;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba($white, 0.5);
+  box-shadow: 0px 4px 20px rgba($textColor, 0.05);
+
+  &_top {
+    background: rgba($white, 0.5);
+    box-shadow: 0px 4px 20px rgba($textColor, 0.05);
+    @include zIndex(2);
+    padding-top: 11px;
+    padding-bottom: 18px;
+  }
+  .page_container {
+    display: flex;
+    align-items: center;
+  }
+
+  .hot_info {
+    display: flex;
+    align-items: center;
+    .info_block {
+      display: flex;
+      align-items: center;
+      margin-right: 20px;
+      color: $siteColor;
+      line-height: 18px;
+      &:before {
+        display: block;
+        font-size: 3.6rem;
+      }
+    }
+    a.info_block {
+      @extend %standardHover;
+    }
+  }
+
+  .search_block {
+    margin-left: auto;
+    flex: 1;
+    max-width: 346px;
+    margin-right: 20px;
+    position: relative;
+    z-index: 10;
+    height: 36px;
+  }
+
+  .search_form {
+    display: flex;
+    background: $light;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .search_field {
+    flex: 1;
+    order: 2;
+    width: 50%;
+    @include placeholder {
+      color: $textColor;
+    }
+    input {
+      width: 100%;
+      border: none;
+      background: $light;
+      @include fontSize(20);
+      padding: 0 20px 0 0;
+      height: 36px;
+      position: relative;
+      z-index: 2;
+      &:focus ~ .search_autocomplete {
+        max-height: none;
+        opacity: 1;
+      }
+    }
+  }
+
+  .search_btn {
+    background: transparent;
+    border: none;
+    padding: 0 10px;
+    font-size: 0;
+    color: inherit;
+    height: 36px;
+    position: relative;
+    z-index: 2;
+    @extend %standardHover;
+    &:before {
+      display: block;
+      font-size: 2.4rem;
+    }
+  }
+
+  .search_autocomplete {
+    position: relative;
+    margin-top: -36px;
+    margin-left: -42px;
+    background: $light;
+    border-radius: 18px;
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    @extend %opacity300;
+    &:after {
+      @include psevdoAbs;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 24px;
+      background: inherit;
+    }
+    ul {
+      &:not(:has(li)),
+      &:empty {
+        display: none;
+      }
+      &:not(:empty),
+      &:has(li) {
+        padding: 46px 32px 34px 42px;
+        margin: 0;
+        list-style-type: none;
+        position: relative;
+        overflow-x: hidden;
+        overflow-y: auto;
+        max-height: 390px;
+      }
+    }
+    li {
+      @include overHidden;
+      width: 100%;
+      cursor: pointer;
+      @extend %siteColorHover;
+      > a {
+        color: inherit;
+      }
+      &:not(:first-child) {
+        margin-top: 20px;
+      }
+    }
+    &:hover {
+      max-height: none;
+      opacity: 1;
+    }
+  }
+
+  .sign_btn {
+    background: $siteColor;
+    color: $white;
+    font-family: $bold;
+    border-radius: 24px;
+    border: none;
+    @extend %centerBlock;
+    @extend %standardBgHover;
+  }
+
+  .main_logo {
+    @include zIndex(101);
+    padding-right: 20px;
+    margin-right: auto;
+    a {
+      display: block;
+      @extend %opacityHover;
+      font-size: 0;
+      line-height: 0;
+    }
+    img {
+      display: block;
+      height: 66px;
+      width: auto;
+      max-width: 159px;
+      object-fit: contain;
+    }
+  }
+
+  .main_menu {
+    @extend %standardList;
+    a {
+      color: inherit;
+      @extend %standardHover;
+    }
+    > li {
+      padding: 0 30px 39px;
+      margin-top: 32px;
+      position: relative;
+      &:after {
+        @include psevdoAbs;
+        left: 50%;
+        margin-left: -41px;
+        bottom: 17px;
+        border-top: 2px solid;
+        border-radius: 2px;
+        width: 82px;
+        color: transparent;
+        @extend %color300;
+      }
+      &:last-child {
+        padding-right: 0;
+      }
+      &.opened {
+        > a,
+        &:after {
+          color: $siteColor;
+        }
+      }
+      > a {
+        display: flex;
+        align-items: center;
+        @include fontSize(24);
+        font-family: $bold;
+        &.submenu_btn {
+          @extend %iconElement;
+          &:after {
+            display: block;
+            content: "\e901";
+            font-size: 2.4rem;
+            margin-left: 4px;
+          }
+        }
+      }
+    }
+  }
+
+  .contacts_menu {
+    display: none;
+  }
+
+  .opened > .submenu_list {
+    max-height: clamp(0px, 72vh, 640px);
+    opacity: 1;
+    pointer-events: initial;
+    @include animStyles(all 0s 0s, opacity 0.3s 0s);
+  }
+  .submenu_list {
+    pointer-events: none;
+    @extend %standardList;
+    max-height: 0;
+    opacity: 0;
+    @include animStyles(all 0s 0.3s, opacity 0.3s 0s);
+    ul {
+      @extend %standardList;
+    }
+    .submenu_list {
+      overflow-y: auto;
+      background: $light;
+      &:after {
+        position: sticky;
+        bottom: 0;
+        background: linear-gradient(180deg, rgba($light, 0) 0%, $light 100%);
+      }
+    }
+    .submenu_btn {
+      @extend %iconElement;
+      position: relative;
+      &:after {
+        display: block;
+        content: "\e901";
+        font-size: 2.4rem;
+        margin-left: 4px;
+        position: absolute;
+        left: 100%;
+        margin-left: 12px;
+        top: 50%;
+        margin-top: -12px;
+        @include transStyle(rotate(-90deg));
+      }
+    }
+  }
+}
+
+.web {
+  .submenu_list {
+    @include customScroll(4px, thin, 0, 0, $scrollBg, $siteColor);
+    &::-webkit-scrollbar,
+    &::-webkit-scrollbar-track {
+      margin: 20px 0;
+    }
+    &::-webkit-scrollbar-thumb {
+      border: 1px solid $scrollBg;
+    }
+  }
+  .search_autocomplete ul {
+    &:not(:empty),
+    &:has(li) {
+      margin-right: 20px;
+      padding-right: 12px;
+    }
+    @include customScroll(4px, thin, 0, 0, $scrollBg, $siteColor);
+    &::-webkit-scrollbar,
+    &::-webkit-scrollbar-track {
+      margin: 46px 0 34px;
+    }
+    &::-webkit-scrollbar-thumb {
+      border: 1px solid $scrollBg;
+    }
+  }
+}

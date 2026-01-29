@@ -1,0 +1,642 @@
+@include mediaTo($size960) {
+    .info_section,
+    .main_section {
+        .sale_sticker {
+            margin-bottom: 16px;
+            padding: 8px 20px;
+            @include mfontSize(16);
+        }
+        
+        .primary_btn {
+            margin-top: 16px;
+        }
+    }
+
+    .main_section {
+        padding-top: 40px;
+    }
+    .all_services,
+    .services_section,
+    .doctors_section,
+    .property_section,
+    .contact_form,
+    .contacts_section {
+        .section_subtitle {
+            @include mfontSize(14);
+        }
+    }
+}
+
+@include mediaTo($size768) {
+    .main_slider {
+        .info_block {
+            @include colSize(12);
+            order: 2;
+        }
+        .image_block {
+            flex: 0 0 100%;
+            margin: 0 auto 34px;
+        }
+        .slider_dots {
+            width: 100%;
+            position: absolute;
+            left: 0;
+            margin-top: 8px;
+        }
+        .swiper-pagination-bullet {
+            width: 6px;
+            height: 6px;
+            margin: 0 3px;
+        }
+    }
+}
+
+@include mediaRange($size576, $size768) {
+    .main_slider {
+        .image_block {
+            max-width: 500px;
+        }
+        .slider_dots {
+            top: 480px;
+        }
+    }
+}
+
+@include mediaTo($size576) {
+    .main_slider {
+        .image_block {
+            max-width: 264px;
+            
+        }
+        .slider_dots {
+            top: 244px;
+        }
+    }
+}
+
+
+//about section
+@include mediaTo($size960) {
+    .about_section {
+        .image_inner {
+            padding: 10px;
+        }
+        .info_block {
+            align-self: center;
+        }
+        .stat_type {
+            @include mfontSize(20);
+            padding: 11px 12px;
+            width: 147px;
+            margin-right: 20px;
+            margin-top: 7px;
+            &:after {
+                min-width: 16px;
+            }
+            &:before {
+                right: 0;
+            }
+        }
+        .stats_list {
+            margin-top: 16px;
+            text-align: right;
+            li {
+                padding: 0 10px 25px;
+                &:after {
+                    border-left-width: 3px;
+                    top: 24px;
+                }
+            }
+        }
+        .section_head {
+            padding-bottom: 20px;
+        }
+    }
+}
+@include mediaRange($size768, $size960) {
+    .about_section {
+        .stat_count {
+            @include mfontSize(50);
+            padding-right: 50px;
+        }
+    }
+}
+
+@include mediaTo($size768) {
+    .about_section {
+        .image_block {
+            @include colSize(12);
+        }
+        .image_inner {
+            margin: 0 auto 20px;
+        }
+        .info_block {
+            @include colSize(12);
+        }
+        .stat_count {
+            @include mfontSize(40);
+            padding-right: 0;
+            text-align: center;
+        }
+        .stat_type {
+            display: flex;
+            width: auto;
+            margin-right: 15px;
+            z-index: 2;
+            &:after {
+                display: none;
+            }
+        }
+    }
+}
+
+//services
+@include mediaTo($size960) {
+    .all_services,
+    .services_section {
+        .services_list {
+            &:before {
+                display: none;
+            }
+            li {
+                margin-top: 20px;
+            }
+        }
+        .image_block {
+            margin-bottom: 8px;
+        }
+        .service_name {
+            @include mfontSize(16);
+            min-height: 37px;
+            margin-bottom: 8px;
+            align-items: flex-start;
+            padding: 0 7px;
+        }
+        .service_block {
+            padding-bottom: 18px;
+            &:before {
+                top: 0;
+                margin-top: 25%;
+                border-radius: 20px 4px 80px;
+            }
+        }
+        .description_block {
+            -webkit-line-clamp: 2;
+            margin-bottom: 8px;
+            padding: 0 7px;
+
+        }
+        .service_link {
+            background: transparent;
+            padding: 8px 0;
+            color: $siteColor;
+            margin: 0 7px;
+            text-decoration: underline;
+            @include mfontSize(14);
+        }
+    }
+
+    .services_section {
+        .services_list li:nth-child(n+6):not(:last-child) {
+            display: none;
+        }
+        .actions_block {
+            padding: 0 7px;
+            border-radius: 38px 4px 80px;
+            a, button {
+                margin: 10px 0;
+                padding: 8px 16px;
+                @include mfontSize(14);
+                text-align: center;
+            }
+        }
+    }
+    .sub_services {
+        .services_list {
+            padding-top: 0;
+            > li {
+                margin-top: 20px;
+                &:before {
+                    border-bottom-right-radius: 80px;
+                }
+                
+                > a {
+                    @include mfontSize(16);
+                    min-height: 37px;
+                }
+            }
+        }
+    }
+}
+
+@include mediaRange($size768, $size960) {
+    .sub_services .services_list > li {
+        width: 33.33%;
+    }
+}
+
+@include mediaRange($size576, $size768) {
+    .sub_services .services_list > li {
+        width: 50%;
+    }
+}
+@include mediaRange($size576, $size960) {
+    .all_services,
+    .services_section {
+        .services_list li {
+            @include colSize(4);
+            
+        }
+    }
+}
+
+@include mediaTo($size576) {
+    .all_services,
+    .services_section {
+        .services_list li {
+            @include colSize(6);
+            
+        }
+    }
+    .sub_services .services_list > li {
+        width: 100%;
+    }
+}
+
+//doctors section
+
+@include mediaTo($size960) {
+    .doctors_section {
+        .doctors_slider {
+            margin-top: 20px;
+            text-align: left;
+        }
+        .doctor_block {
+            padding-bottom: 57px;
+        }
+        .doctor_name {
+            @include mfontSize(16);
+            padding: 0 8px;
+            margin-bottom: 8px;
+        }
+        .doctor_position {
+            padding: 0 8px;
+            margin-bottom: 8px;
+        }
+        .doctor_link {
+            margin-left: 8px;
+            margin-right: 8px;
+        }
+        .doctors_list {
+            &:before {
+                display: none;
+            }
+            li {
+                margin-top: 20px;
+            }
+        }
+    }
+
+    .property_section {
+        .equipments_slider {
+            margin-top: 20px;
+            text-align: left;
+        }
+        .equipment_block {
+            .name_block {
+                @include mfontSize(20);
+            }
+            .description_block {
+                -webkit-line-clamp: 7;
+            }
+        }
+        .equipment_list li {
+            margin-top: 20px;
+        }
+    }
+
+    .standard_textpage .inner_text {
+        margin-top: 20px;
+        @include mfontSize(14);
+    }
+}
+
+@include mediaRange($size768, $size960) {
+    .property_section .equipments_slider,
+    .doctors_section .doctors_slider {
+        &:not(.swiper-initialized) .swiper-slide {
+            @include colSize(4)
+        }
+    }
+    .property_section .equipment_list,
+    .doctors_section .doctors_list {
+        li {
+            @include colSize(4)
+        }
+    }
+    .partners_slider:not(.swiper-initialized) .swiper-slide {
+        @include colSize(3)
+    };
+}
+@include mediaRange($size576, $size768) {
+    .property_section .equipments_slider,
+    .doctors_section .doctors_slider {
+        &:not(.swiper-initialized) .swiper-slide {
+            @include colSize(6)
+        }
+    }
+    .property_section .equipment_list,
+    .doctors_section .doctors_list {
+        li {
+            @include colSize(6)
+        }
+    }
+    .partners_slider:not(.swiper-initialized) .swiper-slide {
+        @include colSize(4)
+    };
+}
+
+@include mediaTo($size576) {
+    .property_section .equipments_slider,
+    .doctors_section .doctors_slider {
+        margin-left: -$containerPadding;
+        margin-right: -$containerPadding;
+        &:not(.swiper-initialized) .swiper-slide {
+            @include colSize(8)
+        }
+    }
+    .property_section .equipment_list,
+    .doctors_section .doctors_list {
+        li {
+            @include colSize(12)
+        }
+    }
+    .partners_slider:not(.swiper-initialized) .swiper-slide {
+        @include colSize(6)
+    };
+}
+
+
+@include mediaTo($size960) {
+    .contact_form {
+        .form_fields {
+            margin-top: 20px;
+        }
+        .terms_agree {
+            max-width: 360px;
+        }
+        .btn_block {
+            padding-top: 20px;
+        }
+    }
+
+    .contacts_section {
+        .contacts_col {
+            margin-top: 20px;
+        }
+        .contacts_list {
+            li {
+                padding-left: 0;
+                padding-right: 0;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .info_block {
+                @include mfontSize(20);
+            }
+            .root_btn {
+                margin-left: 0;
+                margin-top: 8px;
+                @include mfontSize(20);
+            }
+        }
+        .socials_list {
+            padding: 0;
+        }
+    }
+
+    .map_block,
+    .partners_slider,
+    .about_promotion {
+        margin-top: 20px;
+    }
+
+    .promotions_list {
+        &:before {
+            display: none;
+        }
+        li {
+            margin-top: 20px;
+        }
+    }
+    
+    .promotion_block {
+        .promotion_title {
+            @include mfontSize(16);
+        }
+        .btn_block {
+            @include mfontSize(16);
+            margin-top: 8px;
+            background: transparent;
+            color: $siteColor;
+            padding: 0;
+            text-decoration: underline;
+        }
+    }
+
+    .about_promotion {
+        .contact_btn {
+            margin-top: 16px;
+        }
+    }
+
+    .conditions_block {
+        padding: 20px;
+        border-left-width: 2px;
+        max-width: 100%;
+        margin-top: 20px;
+        .discount_block {
+            padding: 30px 20px;
+            margin-right: 20px;
+        }
+        .discount_size {
+            @include mfontSize(48);
+        }
+        .discount_label {
+            @include mfontSize(20);
+            margin-top: 0;
+        }
+    }
+
+    .interesting_info .info_list {
+        &:before {
+            display: none;
+        }
+        li {
+            margin-top: 20px;
+        }
+        .title_block {
+            @include mfontSize(16);
+            margin-bottom: 10px;
+        }
+    }
+
+    .docs_list {
+        &:before {
+            display: none;
+        }
+        li {
+            margin-top: 20px;
+        }
+        .doc_info {
+            @include mfontSize(14);
+        }
+    }
+}
+
+@include mediaRange($size768, $size960) {
+    .about_promotion {
+        .image_block {
+            @include colSize(4);
+        }
+    }
+
+    
+}
+
+@include mediaTo($size768) {
+    .contact_form {
+        .field_block:nth-child(-n+4) {
+            @include colSize(12);
+        }
+        .btn_block {
+            flex-direction: column;
+            align-items: center;
+        }
+        .terms_agree {
+            max-width: 300px;
+        }
+        .primary_btn {
+            margin-top: 40px;
+        }
+    }
+
+    .contacts_section {
+        .contacts_col {
+            @include colSize(12);
+        }
+        .contacts_list {
+            li {
+                align-items: center;
+                max-width: 100%;
+            }
+            .info_block.icon_clock {
+                padding-left: 40px;
+                display: block;
+                position: relative;
+                span {
+                    display: block;
+                    margin: 0;
+                }
+                &:before {
+                    position: absolute;
+                    left: 0;
+                    top: 50%;
+                    margin-top: -18px;
+                }
+            }
+        }
+        .socials_list  {
+            justify-content: space-around;
+        }
+    }
+
+    .map_block {
+        @include colSize(12);
+    }
+
+    .promotions_list li {
+        @include colSize(12);
+    }
+
+    .about_promotion {
+        flex-wrap: wrap;
+        .image_block {
+            flex: 0 0 100%;
+            max-width: 380px;
+            margin: 0 auto;
+        }
+        .info_block {
+            @include colSize(12);
+            margin-top: 20px;
+        }
+    }
+
+    .interesting_info .info_list li {
+        @include colSize(12);
+    }
+    
+}
+
+@include mediaRange($size576, $size960) {
+    .docs_list li {
+        @include colSize(6);
+    }
+}
+
+@include mediaTo($size576) {
+    .conditions_block {
+        flex-wrap: wrap;
+        .info_block {
+            @include colSize(12);
+            margin-top: 20px;
+        }
+        .discount_block {
+     
+            border-radius: 0 200px 200px;
+        }
+    }
+
+    .docs_list li {
+        @include colSize(12);
+    }
+
+    .map_block iframe {
+        height: 720px;
+    }
+}
+
+@include mediaTo($size960) {
+    .search_results {
+        .results_list {
+            max-width: 720px;
+            margin-top: 0;
+            li {
+                padding-top: 20px;
+            }
+        }
+        .result_title {
+            min-height: 37px;
+        }
+        .result_title,
+        .result_link {
+            @include mfontSize(16);
+        }
+    }
+}
+
+@include mediaTo($size576) {
+    .search_results {
+        .results_list li {
+            flex-wrap: wrap;
+        }
+        .result_info {
+            @include colSize(12);
+            padding-right: 0;
+        }
+
+        .result_link {
+            margin-top: 10px;
+        }
+    }
+}

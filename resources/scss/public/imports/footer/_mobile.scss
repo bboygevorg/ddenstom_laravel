@@ -1,0 +1,85 @@
+@include mediaTo($size960) {
+    .footer {
+        &_top {
+            padding: 20px 0;
+        }
+        &_middle {
+            padding: 21px 0;
+        }
+        &_bottom {
+            padding: 6px 0;
+        }
+        .copyrights {
+            @include mfontSize(12);
+        }
+        &_menu > ul > li {
+            max-width: 120px;
+            > a {
+                @include mfontSize(16);
+            }
+        }
+        .logo_block img {
+            width: 80px;
+            height: 33px;
+        }
+        .slogan_block,
+        .socials_list {
+            margin-top: 20px;
+        }
+    }
+}
+
+@include mediaRange($size768, $size960) {
+    .footer {
+        .policy_menu {
+            padding: 0 20px;
+        }
+        .left_col {
+            max-width: 260px;
+            padding-right: 20px;
+        }
+    }
+}
+
+@include mediaTo($size768) {
+    .footer {
+        &_top .page_container {
+            flex-direction: column;
+            align-items: center;
+        }
+        &_middle .page_container {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .logo_block img {
+            margin: 0 auto;
+        }
+        .slogan_block {
+            text-align: center;
+        }
+        .policy_menu {
+            margin: 15px -10px 0;
+            justify-content: flex-start;
+        }
+        .payment_methods {
+            align-self: center;
+            margin-top: 15px;
+        }
+        &_menu {
+            padding-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            > ul {
+                @include colCount(1);
+                > li {
+                    max-width: 100%;
+                }
+                ul {
+                    display: none;
+                }
+            }
+        }
+    }
+}

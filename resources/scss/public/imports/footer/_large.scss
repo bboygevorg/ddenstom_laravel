@@ -1,0 +1,41 @@
+@include mediaFrom($size960) {
+    .footer {
+        &_top {
+            padding: 40px 0;
+        }
+        &_middle {
+            padding: 40px 0;
+            @include fontSize(14);
+        }
+        &_bottom {
+            padding: 35px 0 42px;
+        }
+        .slogan_block {
+            @include fontSize(20);
+            margin-top: 40px;
+        }
+        .socials_list {
+            margin-top: 40px;
+        }
+        .copyrights {
+            @include fontSize(14);
+        }
+        .policy_menu {
+            padding: 0 20px;
+        }
+        .left_col {
+            max-width: 365px;
+            padding-right: 20px;
+        }
+        &_menu {
+            > ul {
+                > li {
+                    > a,
+                    > div {
+                        @include fontSize(20);
+                    }
+                }
+            }
+        }
+    }
+}

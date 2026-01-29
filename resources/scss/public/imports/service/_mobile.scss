@@ -1,0 +1,57 @@
+@include mediaTo($size960) {
+    .about_doctor {
+        .detail_block {
+            margin-top: 8px;
+            @include mfontSize(16);
+        }
+        .primary_btn,
+        .primary_btn + .detail_block,
+        .description_block + .detail_block {
+            margin-top: 20px;
+        }
+        .description_block {
+            @include mfontSize(14);
+        }
+    }
+
+    .pricelist_section {
+        .list_group {
+            padding-top: 20px;
+        }
+        .standard_text + .list_group {
+            padding-top: 40px;
+        }
+        .group_title {
+            height: 34px;
+            @include mfontSize(16);
+            &:before {
+                font-size: 2.4rem;
+            }
+        }
+    }
+
+    .gallery_section .gallery_list:before {
+        display: none;
+    }
+}
+
+@include mediaRange($size768, $size960) {
+    .about_doctor {
+        .image_block {
+            @include colSize(4);
+        }
+    }
+}
+
+@include mediaTo($size768) {
+    .about_doctor {
+        .image_block {
+            flex: 0 0 100%;
+            max-width: 360px;
+        }
+        .info_block {
+            @include colSize(12);
+            margin-top: 20px;
+        }
+    }
+}

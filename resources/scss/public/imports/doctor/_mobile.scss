@@ -1,0 +1,110 @@
+@include mediaTo($size960) {
+    .guaranty_section {
+        .gallery_list {
+            text-align: left;
+        }
+        .view_more {
+            float: right;
+            display: block;
+        }
+    }
+    .about_service .pricelist_link,
+    .view_more {
+        @include mfontSize(16);
+    }
+    .service_desc {
+        margin-top: 40px;
+    }
+    .about_service {
+        .main_info {
+            margin-top: 40px;
+        }
+        .pricelist_link,
+        .primary_btn {
+            margin-top: 8px;
+        }
+    }
+    .price_list {
+        li {
+            &:not(.list_title) {
+                @include mfontSize(14);
+                span {
+                    padding: 12px 10px;
+                }
+            }
+            &.list_title {
+                @include mfontSize(16);
+                span {
+                    padding: 8px 10px;
+                    &:before {
+                        border-left-width: 2px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@include mediaRange($size768, $size960) {
+    .gallery_section .gallery_list,
+    .guaranty_section .gallery_list {
+        li,
+        &:not(.swiper-initialized) .swiper-slide {
+            @include colSize(4)
+        }
+    }
+}
+@include mediaRange($size576, $size768) {
+    .gallery_section .gallery_list,
+    .guaranty_section .gallery_list {
+        li,
+        &:not(.swiper-initialized) .swiper-slide {
+            @include colSize(6)
+        }
+    }
+}
+
+@include mediaTo($size768) {
+    .about_service {
+        .main_info {
+            flex-wrap: wrap;
+        }
+        .info_block,
+        .image_block {
+            @include colSize(12);
+        }
+        .info_block {
+            order: 2;
+            margin-top: 20px;
+            align-items: center;
+        }
+    }
+}
+
+@include mediaTo($size576) {
+    .gallery_section,
+    .guaranty_section {
+        .gallery_list {
+            margin-left: -$containerPadding;
+            margin-right: -$containerPadding;
+            &:not(.swiper-initialized) .swiper-slide {
+                @include colSize(8)
+            }
+            ul {
+                padding-left: $containerPadding - $colPadding;
+                padding-right: $containerPadding - $colPadding;
+            }
+            li {
+                @include colSize(6);
+            }
+        }
+        .swiper-wrapper,
+        ul {
+            padding-left: $containerPadding - $colPadding;
+            padding-right: $containerPadding - $colPadding;
+        }
+        .view_more {
+            margin-right: $containerPadding;
+        }
+    } 
+}
